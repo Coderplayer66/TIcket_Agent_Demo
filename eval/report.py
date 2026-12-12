@@ -12,6 +12,10 @@ import os
 from typing import Any, Dict, List
 
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_RESULTS_DIR = os.path.join(BASE_DIR, "results")
+DEFAULT_OUTPUT_PATH = os.path.join(BASE_DIR, "report.md")
+
 DEFAULT_PASS_RATE_GATE = 0.85
 DEFAULT_KEY_FIELD_GATES = {
     "issue_type": 0.85,
@@ -25,7 +29,7 @@ def load_result(path: str) -> dict:
         return json.load(f)
 
 
-def find_latest_result(results_dir: str = "results") -> str:
+def find_latest_result(results_dir: str = DEFAULT_RESULTS_DIR) -> str:
     pattern = os.path.join(results_dir, "run_*.json")
     files = glob.glob(pattern)
     if not files:
@@ -172,7 +176,7 @@ def generate_report(data: dict) -> str:
 def main():
     parser = argparse.ArgumentParser(description="生成评测报告")
     parser.add_argument("--input", default=None, help="评测结果 JSON 路径")
-    parser.add_argument("--output", default="report.md", help="输出 Markdown 文件路径")
+    parser.add_argument("--output", default=DEFAULT_OUTPUT_PATH, help="输出 Markdown 文件路径")
     args = parser.parse_args()
 
     input_path = args.input or find_latest_result()
