@@ -1,13 +1,13 @@
-# 模拟工具函数（假执行，不接真实系统）
+"""Simulated tool functions (no external systems are called)."""
 
 _ticket_counter = 1000
 _notification_counter = 2000
 
 
 def create_ticket(issue_type: str, account_id: str, issue_summary: str) -> dict:
-    """
-    模拟创建工单。
-    返回包含 ticket_id 的字典。
+    """Simulate creating a ticket.
+
+    Returns a dict containing ticket_id.
     """
     global _ticket_counter
     _ticket_counter += 1
@@ -25,9 +25,9 @@ def create_ticket(issue_type: str, account_id: str, issue_summary: str) -> dict:
 
 
 def notify_team(issue_type: str, ticket_id: str) -> dict:
-    """
-    模拟发送内部通知。
-    返回包含 notification_id 的字典。
+    """Simulate sending an internal notification.
+
+    Returns a dict containing notification_id.
     """
     global _notification_counter
     _notification_counter += 1
@@ -37,7 +37,7 @@ def notify_team(issue_type: str, ticket_id: str) -> dict:
     return {
         "success": True,
         "notification_id": notification_id,
+        "issue_type": issue_type,
         "ticket_id": ticket_id,
-        "channel": "internal",
-        "message": f"内部通知 {notification_id} 已发送，关联工单 {ticket_id}",
+        "message": f"已通知相关团队处理工单 {ticket_id}",
     }
