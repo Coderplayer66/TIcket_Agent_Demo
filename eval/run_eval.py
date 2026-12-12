@@ -79,6 +79,8 @@ def compute_layered_stats(results: List[dict]) -> Dict[str, Any]:
 
         for path, expected_val in expected_items.items():
             # Determine field name and type
+            if path.endswith(".source"):
+                continue
             parts = path.split(".")
             if parts[0] == "decision":
                 field_name = parts[1] if len(parts) > 1 else path
@@ -210,7 +212,7 @@ def _evaluate_case(case: dict, llm_mode_override: Optional[str] = None) -> dict:
         parts = path.split(".")
         if parts[0] == "extracted":
             field_name = parts[1]
-            if field_name == "source":
+            if len(parts) > 2 and parts[2] == "source":
                 # skip source assertions for direct value comparison
                 continue
             actual_path = f"extracted_fields.{field_name}"
