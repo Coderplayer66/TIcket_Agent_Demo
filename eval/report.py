@@ -1,7 +1,6 @@
 """
-评测报告生成器.
+Report generator.
 
-从 eval/results/*.json 读取最新评测结果，生成 Markdown 报告.
 Usage:
     python report.py [--input eval/results/run_xxxx.json] [--output report.md]
 """
