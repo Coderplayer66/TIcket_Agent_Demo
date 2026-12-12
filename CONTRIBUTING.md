@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for contributing to Ticket Agent Demo.
+Thanks for contributing to Ticket Agent.
 
 ## Development Setup
 

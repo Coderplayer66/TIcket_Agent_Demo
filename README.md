@@ -1,4 +1,4 @@
-# Ticket Agent Demo
+# Ticket Agent
 
 AI-powered support operations workflow for complaint emails, with routing, drafting, execution, and auditability built in.
 
@@ -22,7 +22,7 @@ It turns inbound support emails into a structured case flow:
 - execute outbound actions through adapters
 - persist the full trail for audit and replay
 
-It is designed as a product-shaped AI agent system, not just a thin wrapper around an LLM call.
+The backend stores cases, review status, and case events in SQLite; the LLM handles extraction, priority scoring, and reply drafting.
 
 ![Ticket Agent UI](docs/github/inbox-case-workspace.png)
 
@@ -76,7 +76,7 @@ policies/   reply and workflow policy config
 data/       local runtime state and SQLite database
 ```
 
-## Quick Start
+## Run
 
 ### 1. Clone the repo
 
@@ -268,7 +268,7 @@ Useful docs in this repo:
 
 This project is meant to show how to build an AI agent workflow that is:
 
-- product-shaped, not just model-shaped
+- case state and review workflow around the model calls
 - inspectable, not opaque
 - testable, not vibes-based
 - adaptable to real support operations
