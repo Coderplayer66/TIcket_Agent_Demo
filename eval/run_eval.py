@@ -1,9 +1,8 @@
 """
-Eval runner — 分层评测（Layered Evaluation）.
+Eval runner (Layered Evaluation).
 
-支持新格式 expected.json（20 条用例，含 input / expected / llm_mode）。
 Usage:
-    cd geekbang/ticket_agent_demo
+
     python eval/run_eval.py [--verbose] [--compare]
 
 Outputs:
