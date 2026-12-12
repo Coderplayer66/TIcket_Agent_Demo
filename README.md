@@ -8,7 +8,6 @@ AI-powered support operations workflow for complaint emails, with routing, draft
 ![LLM Workflow](https://img.shields.io/badge/AI-agentic%20workflow-2563eb)
 
 This repository is a practical demo of how to build an AI support agent that is:
-
 - stateful instead of prompt-only
 - auditable instead of opaque
 - safety-aware instead of auto-send-by-default
@@ -82,8 +81,8 @@ data/       local runtime state and SQLite database
 ### 1. Clone the repo
 
 ```bash
-git clone <your-repo-url>
-cd ticket_agent_demo
+git clone https://github.com/Coderplayer66/ticket-agent.git
+cd ticket-agent
 ```
 
 ### 2. Configure environment variables
@@ -276,14 +275,4 @@ This project is meant to show how to build an AI agent workflow that is:
 
 ## License
 
-MIT. See [LICENSE](/Users/liuxingdeyun/HKSMC/Projects/Vibe%20Code/geekbang/ticket_agent_demo/LICENSE).
-
-## GitHub About
-
-Suggested repository description:
-
-`Auditable AI support agent demo for complaint email intake, routing, reply drafting, and adapter-based execution.`
-
-Suggested topics:
-
-`ai-agent`, `customer-support`, `fastapi`, `nextjs`, `mailtrap`, `llm`, `workflow-automation`, `human-in-the-loop`, `agentic-ai`, `auditability`
+MIT. See [LICENSE](LICENSE).
